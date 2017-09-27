@@ -58,3 +58,22 @@ public void add() throws SQLException {
 * 주의해야 하는 점은 무의미한 throws를 지.양! 해야 한다는 것이다. 대부분의 개발자들이 Checked Exception을 try-catch로 감싸주는 것이 귀찮다는 이유로 명확한 Exception을 던져주지 않고 최상위 Exception 클래스를 throws하는 경우가 있는데 이는 매우 안좋은 방식이다. 
 
 ### 예외의 전환 방식
+<pre><code>
+int maxretry = MAX_RETRY;  
+while(maxretry -- > 0) {  
+    try {
+        // 예외가 발생할 가능성이 있는 시도
+        return; // 작업성공시 리턴
+    }
+    catch (TimeoutException e) {
+        throw new CustomException("다른 Exception으로 전환");
+        // 로그 출력. 정해진 시간만큼 대기
+    } 
+    finally {
+        // 리소스 반납 및 정리 작업
+    }
+}
+</code></pre>
+
+* 예외 전환 방식은 위에서 본 방식처럼 발생한 Exception이 아닌 다른 Exception으로 바꿔서 throw를 하는 경우이다. 위의 예시와는 다르지만 가장 대표적인 예가 데이터베이스에 insert 하는 과정에서 중복 키를 확인하는 부분과 insert sql자체의 문제를 구분하는 경우인데 이는 모두 SQLException을 뱉는다. 그러면 개발자는 에러의 내용만 보고 그 상황을 명확하게 인지할 수 없다는 단점 때문에 대부분의 개발자들이 SQLException을 상속받은 특정한 Exception에 발생한 Exception의 타입을 명확하게 적어주는 경우가 많다. 
+
