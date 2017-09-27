@@ -62,3 +62,9 @@ _workers.properties_
 ### AJP(Apache JServ Protocol)이란?
 * AJP는 웹서버 뒤에서 동작하고 있는 컨테이너인 톰캣이 웹서버인 아파치에게 웹에서 들어오는 요청에 대한 권한을 위임하는 프로토콜이다.
 * 주로 여러 웹 서버로부터 여러개의 어플리케이션 서버로 로드 밸런싱을 유지하기 위해서 사용한다.(이건 조금 더 공부를 해야...) 만일 이러한 경우로 사용되는 경우 리버스 프록시로써 동작시키게 되도록 하기 위해서 AJP프로토콜을 많이 이용한다고 한다.
+
+
+참고
+1. [WEBTERROR.net](http://webterror.net/?p=1609)
+2. [IT 지식 데이터베이스](http://itmemo.tistory.com/238)
+3. [Toward the Developer](http://joont.tistory.com/46)
