@@ -77,3 +77,14 @@ while(maxretry -- > 0) {
 
 * 예외 전환 방식은 위에서 본 방식처럼 발생한 Exception이 아닌 다른 Exception으로 바꿔서 throw를 하는 경우이다. 위의 예시와는 다르지만 가장 대표적인 예가 데이터베이스에 insert 하는 과정에서 중복 키를 확인하는 부분과 insert sql자체의 문제를 구분하는 경우인데 이는 모두 SQLException을 뱉는다. 그러면 개발자는 에러의 내용만 보고 그 상황을 명확하게 인지할 수 없다는 단점 때문에 대부분의 개발자들이 SQLException을 상속받은 특정한 Exception에 발생한 Exception의 타입을 명확하게 적어주는 경우가 많다. 
 
+## Transaction과 Exception
+* Spring을 사용하는 사람이라면 Service 로직에서 @Transactional 어노테이션을 붙여본적이 있을것이다.
+기본적으로 Transactional을 통해서 Rollback이 가능한 Exception은 Unchecked-Exception 즉 RuntimeException을 상속받고 있는 Exception의 경우이다. 왜 Checked-exception은 rollback을 시켜주지 않는걸까?
+
+* 기본적으로 Checked-Exception의 개념은 특정한 에러가 발생해서 이는 반드시 해결을 해야만 하는경우이다. 예를 들면 파일이 없는데 해당 파일을 읽고자 한다거나 해당 경로가 없는데 해당 경로에 파일을 쓰려고 한다면 이는 분명히 에러를 해결해 주어야 하는 경우이다. 따라서 Transaction에서도 Checked-Exception의 경우에는 해당 예외를 밖으로 뱉어서 개발자가 이에 빨리 대처할 수 있도록 하는 것에 초점을 맞추고 있기 때문에 rollback을 시키지 않는다. 
+
+* 만약에 checked-exception이 발생하는 경우에도 rollback을 시키고 싶다고 한다면 해당 Checked-Exception을 Unchecked-Exception으로 전환해서 throw를 해주는 것도 좋은 방법이 될 수 있다. 
+
+참고 
+1. [NEXTree](http://www.nextree.co.kr/p3239/)
+2. 토비의 스프링 3.1 vol1 스프링의 이해와 원리 4장 예외
