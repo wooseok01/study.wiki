@@ -6,6 +6,9 @@
 ![Exception의 흐름](http://www.nextree.co.kr/content/images/2016/09/Exception-Class.png)
 _출처 : [http://www.nextree.co.kr/p3239/](NEXTree)_
 
+## Error
+* 어플리케이션 레벨의 문제가 아닌 시스템에서 비정상적인 상황이 발생했을 경우에 나타나는 예외 상황으로써 어플리케이션 레벨에서 잡아도 대처할 수 있는 방법이 없기 때문에 개발자가 개발 단계에서 plan-B를 생각할 수 없다.
+
 ## Exception
 * Exception은 Throwable 클래스를 상속받고 있으며 개발자가 구현하는 로직에서 발생하는 예외상황이다. 따라서 Error와는 다르게 어떤 상황에서 예외상황이 발생하는가에 대한 것을 개발자가 예측하고 미리 대비할 수 있다. Exception에는 Checked Exception과 Unchekced Exception의 두가지 종류로 나뉘게 된다.
 
