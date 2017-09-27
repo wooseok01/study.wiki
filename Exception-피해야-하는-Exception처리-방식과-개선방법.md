@@ -27,6 +27,34 @@ RuntimeException이 발생하는 조건을 그 이유로써 설명할 수 있다
 ## 예외처리의 방식
 
 1. 예외 복구 방식
-* 이는 예외가 발생한 경우에 해당 예외 상황을 벗어나서 시스템을 정상범위 안에서 동작할 수 있도록 처리하는 방식이다. 그 대표적인 예가 바로 위에서 설명한 TimeoutException과 같은 경우인데 보통 네트워크를 통해서 통신을 해야 하는 비지니스 로직은 네트워크 상태가 불안하다고 해서 바로 Exception을 발생시키지 않고 정해진 재도전 횟수를 가지고 예외가 발생할때 연결을 재시도하게 된다.\n
+<pre><code>
+int maxretry = MAX_RETRY;  
+while(maxretry -- > 0) {  
+    try {
+        // 예외가 발생할 가능성이 있는 시도
+        return; // 작업성공시 리턴
+    }
+    catch (SomeException e) {
+        // 로그 출력. 정해진 시간만큼 대기
+    } 
+    finally {
+        // 리소스 반납 및 정리 작업
+    }
+}
+throw new RetryFailedException(); // 최대 재시도 횟수를 넘기면 직접 예외 발생 
+</code></pre>
 
+* 이는 예외가 발생한 경우에 해당 예외 상황을 벗어나서 시스템을 정상범위 안에서 동작할 수 있도록 처리하는 방식이다. 그 대표적인 예가 바로 위에서 설명한 TimeoutException과 같은 경우인데 보통 네트워크를 통해서 통신을 해야 하는 비지니스 로직은 네트워크 상태가 불안하다고 해서 바로 Exception을 발생시키지 않고 정해진 재도전 횟수를 가지고 예외가 발생할때 연결을 재시도하게 된다.
 
+### 예외처리 회피 방식
+<pre><code>
+public void add() throws SQLException {  
+    ... // 구현 로직
+}
+</code></pre>
+
+* 예외처리 회피는 예외가 발생하거나 발생할 수 있는 부분에서 try-catch를 이용해서 Exception을 다루지 않고 외부에서 따로 다루기 위해서 Exception을 밖으로 보내버리는 방식이다. 위를 예로 들면 SQLException이 발생하는 구간은 add()이지만 SQLException에 대한 처리는 add를 호출하는 쪽에서 처리하게끔 하겠다! 라는 의미이다. 따라서 add에서 SQLException이 발생하게 되면 add은 더이상 코드를 수행하지 않고 바로 밖으로 나가버리게 된다.
+
+* 주의해야 하는 점은 무의미한 throws를 지.양! 해야 한다는 것이다. 대부분의 개발자들이 Checked Exception을 try-catch로 감싸주는 것이 귀찮다는 이유로 명확한 Exception을 던져주지 않고 최상위 Exception 클래스를 throws하는 경우가 있는데 이는 매우 안좋은 방식이다. 
+
+### 예외의 전환 방식
