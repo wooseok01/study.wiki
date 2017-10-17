@@ -4,4 +4,25 @@
 
 * 하지만! 빌드만 할게 아니고 배포를 하기 위한 빌드라면 이야기는 전혀 달라진다. 기본적으로 maven에서는 package라는 goal을 실행시키면 target폴더 안에 빌드를 진행하고 그 내용을 deploy 폴더로 고스라안~~히 복사를 해간다. 그리고 우리는 mvn clean package를 했기 때문에 씽크가 맞을것이라 생각하고 그대로 배포를 진행하게 되는데 이는 매우 위험한 행동이다.
 
-* 
+![이미지](https://github.com/wooseok01/study/blob/master/VCS%20%EA%B4%80%EB%A0%A8%20%EA%B3%B5%EB%B6%80/resources/capture.PNG?raw=true)
+
+* 위의 그림은 사소한 실수가 야근을 부르는 무서운 그림이다. 반은 농담이지만 놓친다면 누구든지 실수 할 수 있는 부분이다. 우리가 maven의 goal을 이용해서 clean하는 행위는 배포되는 deploy 폴더의 내용과 싱크를 맞추는게 아니라 build하는 과정에서의 싱크를 맞추기 위함이라는 것에 명심해야 한다. 위의 그림처럼 자칫 잘못 생각해서 deploy폴더와의 싱크도 맞을거라고 생각하면 충분히 발생할 수 있는 실수이다.
+
+* 그러면 우리는 특정한 deploy 하는 파일을 build되는 파일과 싱크를 맞추고 싶다면 어떤 작업을 해야 할까? 바로 maven에서 제공하는 clean plugin을 사용해서 deploy 폴더 내부를 maven이 동작하면서 자연스럽게 지워서 싱크를 맞출 수 있도록 설정하는 것이다.
+
+<pre><code>
+    <plugin>
+        <artifactId>maven-clean-plugin</artifactId>
+        <version>${maven.version}</version>
+        <configuration>
+            <filesets>
+                <fileset>
+                    <directory>${deploy.directory}</directory>
+                    <includes>
+                        <include>**/*</include>
+                    </includes>
+                </fileset>
+            </filesets>
+        </configuration>
+    </plugin>
+</code></pre>
