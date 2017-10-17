@@ -26,3 +26,11 @@
         </configuration>
     </plugin>
 ```
+
+* 위의 경우는 실제로 pom.xml에서 maven clean plugin을 적용하고 있는 모습이다. 
+  내용을 해석하면 다음과 같다.
+* * 특정한 maven version을 적용하여서
+* * deploy.directory라는 폴더의 위치에 있는
+* * includes안의 모든 내용(**/* 이기 때문에 깡그리 지운다.)을 지우고 deploy와 build 폴더의 싱크를 맞추는 작업을 진행하라!
+
+* 하지만 우리는 local에서 모든 작업이 이루어 지지 않는다. 대부분의 경우는 로컬에서 작업을 한 후에 원격 서버에 배포를 해야 하는데 이렇게 되면 clean plugin에서 적용해야 하는 fileset의 directory 경로가 달라지게 되는데 이를 위해서 우리는 profile이라고 하는 설정을 통해서 원하는 환경에서 원하는 설정으로 maven이 동작하도록 설정을 걸어줄 수 있다.
