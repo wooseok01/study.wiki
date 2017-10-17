@@ -27,10 +27,40 @@
     </plugin>
 ```
 
-* 위의 경우는 실제로 pom.xml에서 maven clean plugin을 적용하고 있는 모습이다. 
+* 위의 경우는 실제로 pom.xml에서 maven clean plugin을 적용하고 있는 모습이다.
+  (매우 간단히 작성한 내용이므로 자세한 내용은 링크를 통해 직접 학습해 주길 권장한다.)
+  [apache-clean-plugin-document](https://maven.apache.org/plugins/maven-clean-plugin/) 
   내용을 해석하면 다음과 같다.
 * * 특정한 maven version을 적용하여서
 * * deploy.directory라는 폴더의 위치에 있는
 * * includes안의 모든 내용(**/* 이기 때문에 깡그리 지운다.)을 지우고 deploy와 build 폴더의 싱크를 맞추는 작업을 진행하라!
 
+## Profile
 * 하지만 우리는 local에서 모든 작업이 이루어 지지 않는다. 대부분의 경우는 로컬에서 작업을 한 후에 원격 서버에 배포를 해야 하는데 이렇게 되면 clean plugin에서 적용해야 하는 fileset의 directory 경로가 달라지게 되는데 이를 위해서 우리는 profile이라고 하는 설정을 통해서 원하는 환경에서 원하는 설정으로 maven이 동작하도록 설정을 걸어줄 수 있다.
+
+```
+    <profiles>
+        <profile>
+            <id>local</id>
+            <activation>
+                <activeByDefault>true</activeByDefault> // profile 설정이 없는 경우의 default profile
+            </activation>
+            <properties> // properties 안의 xml은 임의로 설정할 수 있으나 profile 별로 동일한 주제인 경우 이름을 맞춰야 한다.
+                <deploy.directory>배포하기 위한 경로</deploy.directory>
+                <deploy.resource>리소스의 경로</deploy.resource>
+            </properties>
+        </profile>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <deploy.directory>배포하기 위한 경로</deploy.directory>
+                <deploy.resource>리소스의 경로</deploy.resource>
+            </properties>
+        </profile>
+    </profiles>
+```
+
+* 위의 경우에는 profile을 통해서 local과 dev(개발용 서버) 2개로 환경을 분할해서 적용하고 있구나! 라는 부분을 캐치할 수 있다. 따라서 로컬과 서버에서의 배포 환경이 서로 다르구나! 라는 내용도 같이 확인이 가능할 것이다.
+
+<pre><code>mvn clean package -P local(혹은 dev)</code></pre>
+* 실행하기 위해서는 위의 형태로 실행하면 된다.
