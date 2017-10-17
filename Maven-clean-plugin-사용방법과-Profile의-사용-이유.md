@@ -10,7 +10,7 @@
 
 * 그러면 우리는 특정한 deploy 하는 파일을 build되는 파일과 싱크를 맞추고 싶다면 어떤 작업을 해야 할까? 바로 maven에서 제공하는 clean plugin을 사용해서 deploy 폴더 내부를 maven이 동작하면서 자연스럽게 지워서 싱크를 맞출 수 있도록 설정하는 것이다.
 
-<pre><code>
+```
     <plugin>
         <artifactId>maven-clean-plugin</artifactId>
         <version>${maven.version}</version>
@@ -25,4 +25,4 @@
             </filesets>
         </configuration>
     </plugin>
-</code></pre>
+```
