@@ -27,4 +27,5 @@ apache는 http의 요청을 처리할 수 있는 웹서버이고 tomcat은 웹�
 톰캣은 DB와 연동된 결과를 servlet에서 jsp로 보내주어 웹페이지의 내용을 동적으로 변환하는 것이 가능한 웹 컨테이너를 포함하고 있기 때문에 tomcat의 웹 컨테이너로써의 기능에 집중하고 apache는 기본적인 웹 서버로써 정적 리소스를 반환하는 기능에 초점을 맞추어서 tomcat과 apache에 부하를 적절하게 분산시켜 보다 안정적인 서비스를 제공하기 위해서이다. 
 
 ------
-
+#### 참고문헌
+[Blog for me](http://sungbine.github.io/tech/post/2015/02/15/tomcat%EA%B3%BC%20apache%EC%9D%98%20%EC%97%B0%EB%8F%99.html)
